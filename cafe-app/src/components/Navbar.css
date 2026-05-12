@@ -1,0 +1,243 @@
+/* ============================================================
+   Navbar.css — Global navigation bar (Vienna Cafe palette)
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  background: rgba(45, 27, 37, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(89, 44, 57, 0.3);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Brand ───────────────────────────────────────────── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-brand-icon {
+  font-size: 1.6rem;
+  animation: gentleBounce 3s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.nav-brand-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #e8e5d8;
+  letter-spacing: -0.3px;
+}
+
+/* ── Center Links ────────────────────────────────────── */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(232, 229, 216, 0.65);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.22s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #e8e5d8;
+  background: rgba(89, 44, 57, 0.25);
+}
+
+.nav-link.active {
+  color: #e8e5d8;
+  background: rgba(89, 44, 57, 0.4);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #592C39;
+}
+
+.nav-link-icon {
+  font-size: 1rem;
+}
+
+/* ── Right Actions ───────────────────────────────────── */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Cart button */
+.nav-cart-btn {
+  position: relative;
+  background: rgba(45, 87, 96, 0.25);
+  border: 1px solid rgba(45, 87, 96, 0.35);
+  border-radius: 12px;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-cart-btn:hover {
+  background: rgba(45, 87, 96, 0.45);
+  transform: translateY(-1px);
+}
+
+.cart-icon-wrap {
+  font-size: 1.2rem;
+  position: relative;
+  line-height: 1;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #592C39;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 0 4px;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* Profile / Auth */
+.nav-profile-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-profile-link {
+  font-size: 0.88rem !important;
+  padding: 0.4rem 0.8rem !important;
+}
+
+.nav-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  color: #ff6b6b;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-logout-btn:hover {
+  background: rgba(255, 107, 107, 0.15);
+  border-color: #ff6b6b;
+}
+
+.nav-auth-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-auth-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-auth-login {
+  color: rgba(232, 229, 216, 0.8);
+  border: 1px solid rgba(232, 229, 216, 0.2);
+}
+
+.nav-auth-login:hover {
+  color: #e8e5d8;
+  background: rgba(232, 229, 216, 0.08);
+}
+
+.nav-auth-signup {
+  background: linear-gradient(135deg, #592C39, #2D1B25);
+  color: #fff;
+  border: none;
+}
+
+.nav-auth-signup:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(89, 44, 57, 0.45);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .nav-brand-text {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-link-icon + span {
+    display: none;
+  }
+
+  .nav-auth-btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}

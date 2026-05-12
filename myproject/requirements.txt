@@ -1,0 +1,7 @@
+djangorestframework
+django-cors-headers
+Pillow
+djangorestframework-simplejwt
+qrcode[pil]
+whitenoise
+psycopg2-binary
