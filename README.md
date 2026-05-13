@@ -14,7 +14,7 @@ This is a Cafe Management System featuring a custom Django backend and a React f
 
 1. Navigate to the project root directory.
 2. Activate the virtual environment:
-   - Windows: `.\.venv\Scripts\activate`
+   - Windows: `.\\.venv\\Scripts\\activate`
    - Mac/Linux: `source .venv/bin/activate`
 3. Navigate to the backend directory: `cd myproject`
 4. Install dependencies: `pip install -r requirements.txt` (if applicable)
